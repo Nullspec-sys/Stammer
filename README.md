@@ -23,9 +23,15 @@ It is a triage tool—not a one-click verdict. Findings distinguish observed evi
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository and add this project at its root.
-2. Push it to the `main` branch.
-3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. The included workflow tests, builds, and deploys the site automatically.
+2. Run `npm ci && npm run build`, then commit the generated root `index.html`, `favicon.svg`, and `assets` directory.
+3. Push it to the `main` branch.
+4. In **Settings → Pages**, either choose **GitHub Actions** or choose **Deploy from a branch → main → /(root)**.
+
+Both deployment modes are supported. The build generates `dist` for the included Actions workflow and also synchronizes a browser-ready copy to the repository root. This prevents GitHub Pages from serving uncompiled TSX.
+
+### If the page is blank
+
+Inspect the deployed page source. A script path ending in `/src/main.tsx` means GitHub Pages is serving development source from an older package. Run `npm run build`, commit the newly generated root `index.html`, `favicon.svg`, and `assets` directory, then push again. The deployed script path should instead begin with `./assets/index-`.
 
 For a manual build:
 
